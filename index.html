@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f4f1ea" />
+    <meta name="description" content="Hardik Kumar is a first-year B.Tech CSE student in Immersive Technology at UPES Dehradun. He designs and builds websites, games and 3D work." />
+    <title>Hardik Kumar: I design it. Then I build it.</title>
+    <link rel="icon" href="/hk-mark.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/src/home.css" />
+    <script>document.documentElement.classList.add('js');try{if(Date.now()-sessionStorage.getItem('pass')<6000)document.documentElement.classList.add('arrive');sessionStorage.removeItem('pass')}catch{}</script>
+    <link rel="prefetch" href="/design" />
+  </head>
+  <body>
+    <div id="pass" aria-hidden="true"><div class="sheet0"></div><div class="mark"><div class="half"><svg class="h" viewBox="0 0 62 100"><path fill="currentColor" d="M0 0h18v41h26V0h18v100H44V59H18v41H0z" /></svg></div><div class="half"><svg class="k" viewBox="0 0 48 100"><path fill="currentColor" d="M0 50 26 0h22L22 50l26 50H26z" /></svg></div></div></div>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="hk" viewBox="0 0 116 100"><path fill="currentColor" d="M0 0h18v41h26V0h18v100H44V59H18v41H0zM68 50 94 0h22L90 50l26 50H94z" /></symbol>
+      <symbol id="go" viewBox="0 0 14 14"><path d="M2 7h10M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" /></symbol>
+      <symbol id="ago" viewBox="0 0 14 14"><path d="M12 7H2m4-4L2 7l4 4" fill="none" stroke="currentColor" stroke-width="1.7" /></symbol>
+    </svg>
+
+    <nav id="bar" aria-label="Page sections">
+      <a href="#home" aria-label="Back to top"><svg width="26" height="22" aria-hidden="true"><use href="#hk" /></svg></a>
+      <a href="#about">About</a><a href="#semester">Semester 1</a><a href="#journey">Journey</a><a href="/design">Design</a><a class="dark" href="/projects">Projects</a>
+    </nav>
+
+    <main>
+      <section id="home" aria-label="Introduction">
+        <div id="stage"></div>
+
+        <div id="top">
+          <a id="logo" href="/" aria-label="Hardik Kumar, home"><svg aria-hidden="true"><use href="#hk" /></svg><span><span lang="hi">हार्दिक कुमार</span><span>Hardik Kumar</span></span></a>
+          <div id="search" role="search">
+            <label id="sbox"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="5.2" /><path d="m11 11 3.6 3.6" /></svg>
+              <input id="q" type="text" placeholder="Search my work" aria-label="Search projects and courses" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="res" /><kbd aria-hidden="true">/</kbd></label>
+            <div id="res" role="listbox" aria-label="Results"></div>
+          </div>
+        </div>
+        <a id="projBtn" href="/projects"><span>Projects</span><span class="n">5</span></a>
+
+        <div id="hero">
+          <h1><span class="ln"><span>I design it.</span></span> <span class="ln"><span>Then I <span id="mini" aria-hidden="true" title="Shuffle the books"><span id="miniIn"><span class="mf a"></span><span class="mf b"></span></span></span> build it.</span></span></h1>
+          <p id="sub">I'm Hardik Kumar, a <span>first-year</span> B.Tech CSE student in <span>Immersive Technology</span> at <span>UPES Dehradun</span>.</p>
+          <a id="cta" href="/projects">See my projects<svg width="14" height="14" aria-hidden="true"><use href="#go" /></svg></a>
+          <div id="chips"><a class="chip" href="#about">About me</a><a class="chip" href="#semester">Semester 1</a><a class="chip" href="#journey">My journey</a><a class="chip wide" href="/design">How I designed this</a><button class="chip" type="button" data-book="hobby">Hobbies</button></div>
+        </div>
+
+        <div id="panel" role="dialog" aria-labelledby="pT" tabindex="-1">
+          <p id="pK"></p><h2 id="pT"></h2><p id="pA"></p><div id="pM"></div><p id="pN"></p><div id="pB"></div>
+        </div>
+        <button id="close" type="button" aria-label="Close book"><svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 2l10 10M12 2 2 12" /></svg></button>
+        <div id="nav"><button id="prev" type="button" aria-label="Previous book"><svg width="15" height="15" aria-hidden="true"><use href="#ago" /></svg></button><button id="next" type="button" aria-label="Next book"><svg width="15" height="15" aria-hidden="true"><use href="#go" /></svg></button></div>
+
+        <div id="layoutBtns" role="group" aria-label="Book layout"><button type="button" data-l="orbit" aria-pressed="true">Orbit</button><button type="button" data-l="grid" aria-pressed="false">Grid</button></div>
+      </section>
+
+      <section id="about" class="sec">
+        <h2 class="say">I'm Hardik <img src="/books/me.webp" alt="" width="600" height="796" />, a first-year CSE student at UPES Dehradun <img src="/books/study.webp" alt="" width="600" height="796" />, specialising in Immersive Technology. I design before I code <img src="/books/do.webp" alt="" width="600" height="796" />. Coding is the second draft.</h2>
+        <div class="cols">
+          <div class="up"><h3>What I do</h3><p>I make websites, games and interactive pages, and I do both halves: the design and the code. I'm drawn to 3D and interaction that make the screen feel a little more alive. I also edit movie Shorts in After Effects for <a class="link" href="https://www.youtube.com/@hrx.ae7" target="_blank" rel="noopener">my YouTube channel, HRX.AE7</a>.</p><p class="soft">Figma, Canva, After Effects, HTML, CSS, JavaScript, TypeScript, Three.js, Vite, Python, C, Streamlit</p></div>
+          <div class="up"><h3>What I'm studying</h3><p>B.Tech in Computer Science and Engineering at UPES Dehradun, specialising in Immersive Technology. I have just finished my first semester: nine courses, from linear algebra to design.</p></div>
+          <div class="up"><h3>My goals</h3><ul><li>Make 3D and immersive work that people can step into.</li><li>Get very good at AI, and use it to build that work.</li><li>Keep doing both the design and the build.</li><li>Turn every semester into work I can show, not only marks.</li></ul></div>
+        </div>
+      </section>
+
+      <section id="semester" class="sec" aria-label="Semester 1 book">
+        <div class="head"><h2 class="big rise"><span>Semester 1, in one book</span></h2><p class="up">Each course gets two pages: who taught it, and something I made or learned. Drag a page, or use the arrows.</p></div>
+        <div id="desk"><div id="book"></div></div>
+        <div id="turn"><button id="bPrev" type="button" aria-label="Previous page"><svg width="15" height="15" aria-hidden="true"><use href="#ago" /></svg></button><p id="bAt" aria-live="polite"></p><button id="bNext" type="button" aria-label="Next page"><svg width="15" height="15" aria-hidden="true"><use href="#go" /></svg></button><button id="bShut" type="button">Open</button></div>
+      </section>
+
+      <section id="journey" class="sec">
+        <div class="head"><h2 class="big rise"><span>My journey so far</span></h2></div>
+        <ol id="line"></ol>
+      </section>
+
+      <section id="work" class="sec">
+        <div class="head"><h2 class="big rise"><span>My projects</span></h2><p class="up">Five websites from this semester, together on one shelf.</p></div>
+        <a id="vol" href="/projects" aria-label="Open my projects"><span class="bx"><span class="in"><b>Five websites</b><span><img src="/wall/two-eyes-small.webp" alt="" width="600" height="600" loading="lazy" decoding="async" /><img src="/wall/raasta-small.webp" alt="" width="600" height="600" loading="lazy" decoding="async" /><img src="/wall/mind-type-small.webp" alt="" width="600" height="600" loading="lazy" decoding="async" /><img src="/wall/rawnazar-small.webp" alt="" width="600" height="600" loading="lazy" decoding="async" /><img src="/wall/coffee-darbar-small.webp" alt="" width="600" height="600" loading="lazy" decoding="async" /></span></span><span class="flap f1"></span><span class="lid"><img src="/books/projects.webp" alt="" width="600" height="796" decoding="async" /><i></i></span></span></a>
+        <a class="pill up" href="/projects">Open the projects shelf<svg width="14" height="14" aria-hidden="true"><use href="#go" /></svg></a>
+      </section>
+    </main>
+
+    <footer id="end">
+      <p class="big rise"><span>Say hello.</span></p>
+      <ul class="mail">
+        <li><a href="mailto:hardikjangra29@gmail.com">hardikjangra29@gmail.com</a><span>Personal</span></li>
+        <li><a href="mailto:Hardik.37988@stu.upes.ac.in">Hardik.37988@stu.upes.ac.in</a><span>College</span></li>
+      </ul>
+      <div class="low"><span>Hardik Kumar, Dehradun</span><a href="https://github.com/hardik2988" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@hrx.ae7" target="_blank" rel="noopener">YouTube</a><a href="/design">How I designed this</a><a href="#home">Back to top</a></div>
+    </footer>
+
+    <div id="tip" aria-hidden="true"></div>
+    <div id="toast" aria-hidden="true"></div>
+    <script type="module" src="/src/home.js"></script>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+// Made by tools/make_pages.cjs. A page whose words changed since then turns flat instead of bending.
+export const keys = {
+  "title": "-8cuhdu",
+  "contents": "8e881i",
+  "numbers": "pjnf7v",
+  "course-1": "-yuh48y",
+  "work-1": "-ghg775",
+  "course-2": "-nctlfd",
+  "work-2": "-8avwjb",
+  "course-3": "-y1e1f7",
+  "work-3": "vxajf1",
+  "course-4": "m02erd",
+  "work-4": "-xgw0qx",
+  "course-5": "-aisp5g",
+  "work-5": "-hul81v",
+  "course-6": "-1x2wfn",
+  "work-6": "lyuj7u",
+  "course-7": "q7juwy",
+  "work-7": "cl3lq7",
+  "course-8": "-85v2q9",
+  "work-8": "-pehlbi",
+  "course-9": "gbsf5r",
+  "work-9": "-sxc42u",
+  "end": "me9kxj"
+}

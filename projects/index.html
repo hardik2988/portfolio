@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f3f1ec" />
+    <meta name="description" content="Five website projects by Hardik Kumar, on a wall and a shelf. Pull one out to open it." />
+    <title>Projects: Hardik Kumar</title>
+    <link rel="icon" href="/hk-mark.svg" type="image/svg+xml" />
+    <link rel="preload" href="/wall/room.webp" as="image" fetchpriority="high" />
+    <link rel="preload" href="/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/src/wall.css" />
+  </head>
+  <body>
+    <main id="room">
+      <img id="photo" src="/wall/room.webp" alt="" width="1600" height="893" draggable="false" />
+      <h1 class="sr">Projects by Hardik Kumar</h1>
+
+      <header id="head">
+        <a id="me" href="/" aria-label="Hardik Kumar, back to home">
+          <svg viewBox="0 0 116 100" aria-hidden="true"><path fill="currentColor" d="M0 0h18v41h26V0h18v100H44V59H18v41H0zM68 50 94 0h22L90 50l26 50H94z" /></svg>
+          <span><b><span lang="hi">हार्दिक कुमार</span> Hardik Kumar</b><small><svg viewBox="0 0 12 10" aria-hidden="true"><path d="M11 5H1.500M5 1 1 5l4 4" /></svg>Home</small></span>
+        </a>
+        <div id="facts">
+          <p class="wide"><b>Five projects</b><small>Semester 1, 2026</small></p>
+          <p class="wide mid"><b id="clock"></b><small id="date"></small></p>
+          <p id="links">
+            <a href="https://github.com/hardik2988" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.160 19.490c.5.090.680-.220.680-.480v-1.700c-2.780.600-3.370-1.340-3.370-1.340-.450-1.160-1.110-1.470-1.110-1.470-.910-.620.070-.600.070-.600 1 .070 1.530 1.030 1.530 1.030.890 1.530 2.340 1.090 2.910.830.090-.650.350-1.090.630-1.340-2.220-.250-4.550-1.110-4.550-4.940 0-1.090.390-1.980 1.030-2.680-.100-.250-.450-1.270.100-2.640 0 0 .840-.270 2.750 1.020a9.600 9.600 0 0 1 5 0c1.910-1.290 2.750-1.020 2.750-1.020.550 1.370.200 2.390.100 2.640.640.700 1.030 1.590 1.030 2.680 0 3.840-2.340 4.690-4.570 4.930.360.310.680.920.680 1.850v2.750c0 .270.180.580.690.480A10 10 0 0 0 12 2Z" /></svg></a>
+            <a href="mailto:hardikjangra29@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" aria-hidden="true"><path d="M3.500 6h17v12.500h-17zM4 6.500l8 6.500 8-6.500" /></svg></a>
+          </p>
+        </div>
+      </header>
+
+      <div id="view" role="group" aria-label="View"><button type="button" data-v="wall" aria-pressed="true">Wall</button><button type="button" data-v="shelf" aria-pressed="false">Shelf</button></div>
+
+      <section id="row" aria-label="Projects"></section>
+      <div id="cap" aria-hidden="true"></div>
+      <p id="hint">Pull a project from the shelf</p>
+
+      <div id="shelf" role="group" aria-label="Shelf of projects"><div id="ground"></div></div>
+
+      <div id="rig"></div>
+
+      <article id="info" aria-labelledby="i-title">
+        <p id="i-kind"></p>
+        <h2 id="i-title"></h2>
+        <p id="i-text"></p>
+        <p id="i-meta"></p>
+        <div id="i-links"></div>
+      </article>
+
+      <div id="steps" role="group" aria-label="Other projects">
+        <button type="button" id="p-prev" aria-label="Previous project"><svg viewBox="0 0 18 14" aria-hidden="true"><path d="M17 7H2M7 2 2 7l5 5" /></svg></button>
+        <button type="button" id="p-next" aria-label="Next project"><svg viewBox="0 0 18 14" aria-hidden="true"><path d="M1 7h15M11 2l5 5-5 5" /></svg></button>
+      </div>
+      <p class="sr" aria-live="polite" id="live"></p>
+    </main>
+    <noscript><p style="position:fixed;inset:auto 24px 24px;text-align:center">This room needs JavaScript. The projects: <a href="https://two-eyes-color-theory.vercel.app/">Two Eyes</a>, <a href="https://raasta-cyan.vercel.app/">Raasta</a>, <a href="https://mind-lab-iota.vercel.app/">Mind Type</a>, <a href="https://coffee-darbar-two.vercel.app/">Coffee Darbar</a>.</p></noscript>
+    <script type="module" src="/src/wall.js"></script>
+  </body>
+</html>

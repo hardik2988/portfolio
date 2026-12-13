@@ -1,0 +1,60 @@
+// The passage between the main page and /design: the old page clears to paper, the H and the K of the logo
+// slide together, the next page opens, and the mark glides into its place in the bar.
+// Everything that moves is a plain box moved by transform or opacity, so the browser can do it off the main thread.
+const root = document.documentElement, pass = document.querySelector('#pass'), [mark, h, k] = ['.mark', '.h', '.k'].map((s) => pass.querySelector(s))
+const calm = matchMedia('(prefers-reduced-motion: reduce)'), OUT = 'cubic-bezier(.16, 1, .3, 1)', GLIDE = 'cubic-bezier(.6, 0, .1, 1)'
+const both = { fill: 'both' }
+let leaving = false, running = []
+const move = (el, frames, o) => { const a = el.animate(frames, { ...both, ...o }); running.push(a); return a }
+const clear = () => { for (const a of running) a.cancel(); running = []; leaving = false; root.classList.remove('arrive', 'leave') }
+
+export async function go(url) {
+  if (leaving) return
+  if (calm.matches) { location.href = url; return }
+  leaving = true
+  root.classList.add('leave')
+  move(pass, [{ opacity: 0 }, { opacity: 1 }], { duration: 240, easing: 'ease-out' })
+  move(h, [{ transform: 'translateY(112%)' }, { transform: 'none' }], { duration: 620, delay: 110, easing: OUT })
+  move(k, [{ transform: 'translateX(105%)' }, { transform: 'none' }], { duration: 620, delay: 210, easing: OUT })
+  try { sessionStorage.setItem('pass', Date.now()) } catch { /* private window: the next page simply opens */ }
+  await new Promise((ok) => setTimeout(ok, 600))          // both halves have all but arrived; loading the page hides the rest
+  if (leaving) location.href = url
+}
+
+// `home`: the small logo the mark should land on, if it is on screen. `rise`: what comes up behind it.
+export async function arrive(home, rise = []) {
+  if (calm.matches) { clear(); return }
+  if (!root.classList.contains('arrive')) {
+    rise.forEach((el, i) => move(el, [{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }], { duration: 700, delay: 40 + i * 70, easing: OUT }))
+    return
+  }
+  for (const el of rise) el.style.opacity = 0
+  await Promise.race([document.fonts.ready, new Promise((ok) => setTimeout(ok, 500))])
+  await new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok)))          // let the new page settle before anything moves
+  const a = mark.getBoundingClientRect(), b = home?.getBoundingClientRect()
+  let land
+  if (b?.width) {
+    const s = Math.min(b.width / a.width, b.height / a.height)
+    home.style.visibility = 'hidden'
+    land = move(mark, [{ transform: 'none' }, { transform: `translate(${b.x + b.width / 2 - a.x - a.width / 2}px, ${b.y + b.height / 2 - a.y - a.height / 2}px) scale(${s})` }], { duration: 820, easing: GLIDE })
+  } else land = move(mark, [{ transform: 'none', opacity: 1 }, { transform: 'translateY(-22px)', opacity: 0 }], { duration: 420, easing: 'ease-in-out' })
+  move(pass.querySelector('.sheet0'), [{ opacity: 1 }, { opacity: 0 }], { duration: 460, delay: b?.width ? 240 : 160, easing: 'ease-out' })
+  rise.forEach((el, i) => { el.style.opacity = ''; move(el, [{ opacity: 0, transform: 'translateY(26px)' }, { opacity: 1, transform: 'none' }], { duration: 820, delay: 320 + i * 80, easing: OUT }) })
+  await land.finished.catch(() => {})
+  if (home) home.style.visibility = ''
+  await Promise.allSettled(running.map((x) => x.finished))
+  if (!leaving) clear()
+}
+
+// any ordinary click on a link that crosses between the two pages
+const here = /^\/design\/?$/.test(location.pathname)
+document.addEventListener('click', (e) => {
+  const a = e.target.closest?.('a[href]')
+  if (!a || a.target || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.origin !== location.origin) return
+  const there = /^\/design\/?$/.test(a.pathname)
+  if (there === here || !(there || a.pathname === '/')) return
+  e.preventDefault()
+  go(a.href)
+})
+// the Back button can bring a page back exactly as it was left: covered
+addEventListener('pageshow', (e) => { if (e.persisted) clear() })

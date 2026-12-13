@@ -1,0 +1,22 @@
+node_modules
+dist
+.DS_Store
+
+# kept on this computer only
+_backup-*
+.claude
+.impeccable
+.playwright
+.agents
+undefined
+skills-lock.json
+app.config.ts
+public/manus-routes.json
+PRODUCT.md
+DESIGN.md
+tools/.shots
+tools/.tapes
+__pycache__
+
+.env
+.env.*
