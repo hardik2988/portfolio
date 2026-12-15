@@ -23,6 +23,7 @@ export const projects = [
     slug: 'rawnazar', title: 'RawNazar', tab: 'Photography', kind: 'Photography website',
     course: 'Design Foundation for Engineers', team: 'Solo project', role: 'Photographer + designer', spine: '#e9e2d0',
     text: 'A photography website that uses the camera as a design tool, exploring composition, light and colour.',
+    live: 'https://rawnazar.vercel.app/', code: 'https://github.com/hardik2988/rawnazar',
   },
   {
     slug: 'coffee-darbar', title: 'Coffee Darbar', tab: 'Café', kind: 'Café website',
