@@ -171,18 +171,6 @@ kbd { font: 500 11px var(--body); color: var(--mute); border: 1px solid var(--li
 #bar > i { position: absolute; inset: 0; border-radius: 99px; background: rgba(20, 20, 20, .085); opacity: 0; clip-path: inset(50% 50% round 99px); transition: clip-path .5s cubic-bezier(.32, .72, 0, 1), opacity .25s; }
 #bar .dark { background: var(--ink); color: var(--paper); }
 
-/* ---------- the passage to and from /design (src/pass.js) ---------- */
-#pass { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; visibility: hidden; pointer-events: none; }
-.leave #pass, .arrive #pass { visibility: visible; will-change: opacity; }
-.leave #pass { pointer-events: auto; }
-.sheet0 { position: absolute; inset: 0; background: var(--paper); }
-.mark { position: relative; display: flex; gap: 5.17%; width: clamp(96px, 9vw, 132px); will-change: transform; }
-.half { overflow: hidden; } .half:first-child { width: 53.45%; } .half:last-child { width: 41.38%; }
-.mark svg { display: block; width: 100%; will-change: transform; }
-/* if the script never runs, the page must still show itself */
-.arrive #pass { animation: let-go .3s 4s forwards; }
-@keyframes let-go { to { opacity: 0; visibility: hidden; } }
-
 /* ---------- sections ---------- */
 .sec { position: relative; z-index: 3; padding: clamp(90px, 15vh, 170px) var(--side) 0; scroll-margin-top: 0; }
 .big { font-size: clamp(40px, 6.2vw, 96px); line-height: 1.02; text-wrap: balance; }

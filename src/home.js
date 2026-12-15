@@ -389,7 +389,7 @@ function visit(b) {
   b.openT = .3
   b.v.z += 700
   setTip()
-  setTimeout(() => { location.href = b.goes }, calm.matches ? 0 : 260)
+  if (calm.matches) location.href = b.goes; else setTimeout(() => pass(b.goes), 140)          // the cover starts to open, then the passage takes over
 }
 addEventListener('pageshow', () => { leaving = false; for (const b of all) b.openT = b === focused ? 1 : 0 })
 function closeBook() {
@@ -568,7 +568,7 @@ vol.addEventListener('click', (e) => {
   e.preventDefault()
   if (vol.classList.contains('wide')) return
   vol.classList.add('wide')
-  setTimeout(() => { location.href = vol.getAttribute('href') }, 760)
+  setTimeout(() => pass(vol.getAttribute('href')), 420)
 })
 addEventListener('pageshow', () => vol.classList.remove('wide'))
 

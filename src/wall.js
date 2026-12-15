@@ -1,4 +1,5 @@
 import { projects } from './projects.js'
+import { arrive, go as pass } from './pass.js'
 
 const $ = (s, el = document) => el.querySelector(s)
 const $$ = (s, el = document) => [...el.querySelectorAll(s)]
@@ -325,6 +326,7 @@ layout()
 const photo = $('#photo')
 Promise.race([Promise.all([photo.decode().catch(() => {}), document.fonts.ready]), new Promise((r) => setTimeout(r, 2500))]).then(() => {
   root.classList.add('ready')
+  arrive($('#me svg'))
   if (!calm.matches) { root.classList.add('hello'); setTimeout(() => root.classList.remove('hello'), 1700) }
   if (location.pathname === '/projects' || location.pathname === '/projects/') { if (!calm.matches) s = T - 1.6 }
   wake()

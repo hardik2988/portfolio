@@ -11,8 +11,10 @@
     <link rel="preload" href="/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/src/wall.css" />
+    <script>try{if(Date.now()-sessionStorage.getItem('pass')<6000)document.documentElement.classList.add('arrive');sessionStorage.removeItem('pass')}catch{}</script>
   </head>
   <body>
+    <div id="pass" aria-hidden="true"><div class="sheet0"></div><div class="mark"><div class="half"><svg class="h" viewBox="0 0 62 100"><path fill="currentColor" d="M0 0h18v41h26V0h18v100H44V59H18v41H0z" /></svg></div><div class="half"><svg class="k" viewBox="0 0 48 100"><path fill="currentColor" d="M0 50 26 0h22L22 50l26 50H26z" /></svg></div></div></div>
     <main id="room">
       <img id="photo" src="/wall/room.webp" alt="" width="1600" height="893" draggable="false" />
       <h1 class="sr">Projects by Hardik Kumar</h1>

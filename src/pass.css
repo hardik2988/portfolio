@@ -1,0 +1,11 @@
+/* The passage between the pages (src/pass.js): a sheet of paper and the HK mark. */
+#pass { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; visibility: hidden; pointer-events: none; }
+.leave #pass, .arrive #pass { visibility: visible; will-change: opacity; }
+.leave #pass { pointer-events: auto; }
+.sheet0 { position: absolute; inset: 0; background: var(--paper, #f3f1ec); color: var(--ink, #141414); }
+.mark { position: relative; display: flex; gap: 5.17%; width: clamp(96px, 9vw, 132px); will-change: transform; }
+.half { overflow: hidden; } .half:first-child { width: 53.45%; } .half:last-child { width: 41.38%; }
+.mark svg { display: block; width: 100%; will-change: transform; }
+/* if the script never runs, the page must still show itself */
+.arrive #pass { animation: let-go .3s 4s forwards; }
+@keyframes let-go { to { opacity: 0; visibility: hidden; } }

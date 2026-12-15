@@ -1,6 +1,8 @@
-// The passage between the main page and /design: the old page clears to paper, the H and the K of the logo
-// slide together, the next page opens, and the mark glides into its place in the bar.
+// The passage between the pages (home, /design and the projects shelf): the old page clears to paper, the H and
+// the K of the logo slide together, the next page opens, and the mark glides into its place in that page's logo.
 // Everything that moves is a plain box moved by transform or opacity, so the browser can do it off the main thread.
+import './pass.css'
+
 const root = document.documentElement, pass = document.querySelector('#pass'), [mark, h, k] = ['.mark', '.h', '.k'].map((s) => pass.querySelector(s))
 const calm = matchMedia('(prefers-reduced-motion: reduce)'), OUT = 'cubic-bezier(.16, 1, .3, 1)', GLIDE = 'cubic-bezier(.6, 0, .1, 1)'
 const both = { fill: 'both' }
@@ -31,6 +33,7 @@ export async function arrive(home, rise = []) {
   for (const el of rise) el.style.opacity = 0
   await Promise.race([document.fonts.ready, new Promise((ok) => setTimeout(ok, 500))])
   await new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok)))          // let the new page settle before anything moves
+  await new Promise((ok) => (window.requestIdleCallback || setTimeout)(ok, { timeout: 400 }))     // and wait for its first busy moment to pass, so the glide never shares a frame with it
   const a = mark.getBoundingClientRect(), b = home?.getBoundingClientRect()
   let land
   if (b?.width) {
@@ -46,13 +49,13 @@ export async function arrive(home, rise = []) {
   if (!leaving) clear()
 }
 
-// any ordinary click on a link that crosses between the two pages
-const here = /^\/design\/?$/.test(location.pathname)
+// any ordinary click on a link that crosses from one page to another
+const page = (p) => p === '/' ? 'home' : /^\/design\/?$/.test(p) ? 'design' : /^\/projects?(\/|$)/.test(p) ? 'projects' : null
 document.addEventListener('click', (e) => {
   const a = e.target.closest?.('a[href]')
   if (!a || a.target || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.origin !== location.origin) return
-  const there = /^\/design\/?$/.test(a.pathname)
-  if (there === here || !(there || a.pathname === '/')) return
+  const here = page(location.pathname), there = page(a.pathname)
+  if (!here || !there || here === there) return
   e.preventDefault()
   go(a.href)
 })
