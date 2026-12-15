@@ -6,7 +6,7 @@ import { numbers } from './content.js'
 import { keys } from './pages.js'
 import { makeCurl } from './curl.js'
 
-export function startBook(courses) {
+export function startBook(courses, quiet = Promise.resolve()) {
   const $ = (s, el = document) => el.querySelector(s)
   const desk = $('#desk'), el = $('#book'), prev = $('#bPrev'), next = $('#bNext'), label = $('#bAt'), shut = $('#bShut')
   const calm = matchMedia('(prefers-reduced-motion: reduce)')
@@ -85,8 +85,16 @@ export function startBook(courses) {
   film.id = 'film'
   film.setAttribute('aria-hidden', 'true')
   desk.append(film)
-  const sheet = calm.matches ? null : makeCurl(film), OVER = 110              // the sheet rises above the desk, so the canvas is taller
-  const spare = () => new Promise((ok) => window.requestIdleCallback ? requestIdleCallback(ok, { timeout: 500 }) : setTimeout(ok, 24))
+  // Setting up the graphics chip and loading page pictures onto it can stall the screen for a moment on a laptop,
+  // so it waits until the page has finished arriving and is quiet. Until then a page simply turns flat.
+  let sheet = null
+  const OVER = 110                                 // the sheet rises above the desk, so the canvas is taller
+  if (!calm.matches) quiet.then(() => makeCurl(film)).then((made) => { sheet = made; prepare() })
+  // a page picture goes onto the graphics chip only in a quiet moment, never while the page is scrolling
+  let scrolled = 0
+  addEventListener('scroll', () => { scrolled = performance.now() }, { passive: true })
+  const idle = () => new Promise((ok) => window.requestIdleCallback ? requestIdleCallback(ok, { timeout: 500 }) : setTimeout(ok, 24))
+  const spare = async () => { await idle(); while (performance.now() - scrolled < 350) { await new Promise((ok) => setTimeout(ok, 150)); await idle() } }
   const usable = (f) => !!sheet?.ok && !f.hard && f.pages.every((p) => !p || sheet.has(p.id))
   let riffle = false                               // a long jump, or pages moving with the cover: they fly past flat
   let close = false, making = false, broken = new Set()

@@ -40,7 +40,7 @@ void main() {
   o = vec4(col, 1.) * (1. - smoothstep(-.7, .7, edge)) * seen;
 }`
 
-export function makeCurl(canvas) {
+export async function makeCurl(canvas) {
   const gl = canvas.getContext('webgl2', { alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: 'high-performance' })
   if (!gl) return null
   let lost = false
@@ -48,6 +48,9 @@ export function makeCurl(canvas) {
   const prog = gl.createProgram()
   for (const [t, src] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]]) { const s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s); gl.attachShader(prog, s) }
   gl.linkProgram(prog)
+  // the graphics chip builds the program in the background; asking for the result early would stall the page
+  const quick = gl.getExtension('KHR_parallel_shader_compile')
+  if (quick) while (!gl.getProgramParameter(prog, quick.COMPLETION_STATUS_KHR)) await new Promise((ok) => setTimeout(ok, 40))
   if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { console.warn(gl.getProgramInfoLog(prog)); return null }
   gl.useProgram(prog)
   const U = Object.fromEntries(['M', 'cam', 'size', 'front', 'back', 'has', 'page', 'seen'].map((n) => [n, gl.getUniformLocation(prog, n)]))

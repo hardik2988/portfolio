@@ -573,8 +573,34 @@ vol.addEventListener('click', (e) => {
 addEventListener('pageshow', () => vol.classList.remove('wide'))
 
 // ---------- start ----------
-arrive()
-const book = startBook(courses)
+// The books burst out once their covers are ready. Coming from another page, the paper waits for that too, and the
+// books start as the HK mark begins its glide into the logo.
+const ready = Promise.race([Promise.all([document.fonts.ready, ...all.map((b) => $('img', b.el).decode().catch(() => {}))]), new Promise((r) => setTimeout(r, 1500))])
+const later = window.requestIdleCallback || ((f) => setTimeout(f, 200))
+const passed = arrive($('#logo svg'), [], { ready, start: () => {
+  root.classList.add('go')
+  born = performance.now()
+  wake()
+  // the flyleaves are cut one by one in quiet moments, so opening a book has nothing left to build
+  const todo = [...all]
+  const next = () => { const b = todo.shift(); if (b) { makeLeaf(b); later(next) } }
+  setTimeout(() => later(next), 2200)
+} })
+// heavier work waits until the books have landed and the page is still: the Semester book's page turner, and
+// unpacking the pictures further down, so the first scroll past them does not stutter
+const still = () => new Promise((ok) => {        // half a second with no scrolling, then an idle moment
+  let t = 0
+  const arm = () => { clearTimeout(t); t = setTimeout(() => { removeEventListener('scroll', arm); later(ok, { timeout: 1500 }) }, 500) }
+  addEventListener('scroll', arm, { passive: true })
+  arm()
+})
+const quiet = passed.then(() => new Promise((r) => setTimeout(r, 1200))).then(still)
+const book = startBook(courses, quiet)
+quiet.then(() => {
+  const pics = $$('main img').filter((i) => !i.closest('#stage') && i.getBoundingClientRect().top > innerHeight)
+  const one = () => { const i = pics.shift(); if (i) i.decode().catch(() => {}).then(() => later(one, { timeout: 1000 })) }
+  one()
+})
 let fit = 0
 addEventListener('resize', () => { clearTimeout(fit); fit = setTimeout(() => { size(); wake() }, 90); onScroll() })
 size()
@@ -586,12 +612,3 @@ if (/^#(about|semester|journey|work)$/.test(location.hash)) {
   if (document.readyState !== 'complete') addEventListener('load', () => setTimeout(land, 60), { once: true })
 }
 for (const b of all) Object.assign(b.p, { x: W / 2, y: H * .52 })
-Promise.race([Promise.all([document.fonts.ready, ...all.map((b) => $('img', b.el).decode().catch(() => {}))]), new Promise((r) => setTimeout(r, 1500))]).then(() => {
-  root.classList.add('go')
-  born = performance.now()
-  wake()
-  // the flyleaves are cut one by one in quiet moments, so opening a book has nothing left to build
-  const later = window.requestIdleCallback || ((f) => setTimeout(f, 200)), todo = [...all]
-  const next = () => { const b = todo.shift(); if (b) { makeLeaf(b); later(next) } }
-  setTimeout(() => later(next), 2200)
-})

@@ -1,5 +1,7 @@
 /* The passage between the pages (src/pass.js): a sheet of paper and the HK mark. */
-#pass { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; visibility: hidden; pointer-events: none; }
+/* As wide as the whole window, scrollbar included, so the mark sits on exactly the same pixels on every page:
+   some pages keep room for a scrollbar and the projects room has none. */
+#pass { position: fixed; top: 0; bottom: 0; left: 0; width: 100vw; z-index: 200; display: grid; place-items: center; visibility: hidden; pointer-events: none; }
 .leave #pass, .arrive #pass { visibility: visible; will-change: opacity; }
 .leave #pass { pointer-events: auto; }
 .sheet0 { position: absolute; inset: 0; background: var(--paper, #f3f1ec); color: var(--ink, #141414); }

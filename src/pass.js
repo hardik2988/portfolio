@@ -24,17 +24,25 @@ export async function go(url) {
 }
 
 // `home`: the small logo the mark should land on, if it is on screen. `rise`: what comes up behind it.
-export async function arrive(home, rise = []) {
-  if (calm.matches) { clear(); return }
+// `ready`: the paper stays down until the page has done its heavy first work, so nothing stutters once it lifts.
+// `start`: the page's own entrance, begun the moment the mark starts to move.
+const wait = (ms) => new Promise((ok) => setTimeout(ok, ms))
+const frame = () => new Promise((ok) => requestAnimationFrame(ok))
+const idle = (ms) => new Promise((ok) => window.requestIdleCallback ? requestIdleCallback(ok, { timeout: ms }) : setTimeout(ok, 40))
+export async function arrive(home, rise = [], { ready, start } = {}) {
+  const begin = () => { const f = start; start = null; f?.() }
+  if (calm.matches) { clear(); await ready; begin(); return }
   if (!root.classList.contains('arrive')) {
+    await ready
+    begin()
     rise.forEach((el, i) => move(el, [{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }], { duration: 700, delay: 40 + i * 70, easing: OUT }))
     return
   }
   for (const el of rise) el.style.opacity = 0
-  await Promise.race([document.fonts.ready, new Promise((ok) => setTimeout(ok, 500))])
-  await new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok)))          // let the new page settle before anything moves
-  await new Promise((ok) => (window.requestIdleCallback || setTimeout)(ok, { timeout: 400 }))     // and wait for its first busy moment to pass, so the glide never shares a frame with it
-  const a = mark.getBoundingClientRect(), b = home?.getBoundingClientRect()
+  await Promise.race([Promise.all([document.fonts.ready, ready]), wait(2500)])      // never hold the paper for long
+  await frame(); await frame()                     // let the new page settle before anything moves
+  await idle(400)                                  // and wait for its first busy moment to pass, so the glide never shares a frame with it
+  const a = mark.getBoundingClientRect(), r = home?.getBoundingClientRect(), b = r && r.bottom > 0 && r.top < innerHeight ? r : null      // the logo may be scrolled away
   let land
   if (b?.width) {
     const s = Math.min(b.width / a.width, b.height / a.height)
@@ -43,8 +51,10 @@ export async function arrive(home, rise = []) {
   } else land = move(mark, [{ transform: 'none', opacity: 1 }, { transform: 'translateY(-22px)', opacity: 0 }], { duration: 420, easing: 'ease-in-out' })
   move(pass.querySelector('.sheet0'), [{ opacity: 1 }, { opacity: 0 }], { duration: 460, delay: b?.width ? 240 : 160, easing: 'ease-out' })
   rise.forEach((el, i) => { el.style.opacity = ''; move(el, [{ opacity: 0, transform: 'translateY(26px)' }, { opacity: 1, transform: 'none' }], { duration: 820, delay: 320 + i * 80, easing: OUT }) })
+  await frame()                                    // the glide is already running on the graphics chip; now the page may start its own entrance
+  begin()
   await land.finished.catch(() => {})
-  if (home) home.style.visibility = ''
+  if (b) home.style.visibility = ''
   await Promise.allSettled(running.map((x) => x.finished))
   if (!leaving) clear()
 }
